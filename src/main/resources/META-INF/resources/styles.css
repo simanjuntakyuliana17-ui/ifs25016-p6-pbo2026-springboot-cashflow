@@ -1,0 +1,78 @@
+/* ===== Kursor pointer untuk semua kontrol interaktif ===== */
+vaadin-button,
+vaadin-menu-bar-button,
+vaadin-menu-bar-item,
+vaadin-context-menu-item,
+vaadin-tab,
+vaadin-drawer-toggle,
+vaadin-upload-file button,
+vaadin-side-nav-item,
+vaadin-grid-sorter,
+vaadin-grid-sorter::part(content),
+a, a[router-link] {
+    cursor: pointer;
+}
+vaadin-button[disabled],
+vaadin-menu-bar-button[disabled],
+vaadin-tab[disabled] {
+    cursor: not-allowed;
+}
+
+/* ===== Dialog: header primer #2563EB, footer abu-abu #F3F4F6 rata kanan ===== */
+vaadin-dialog-overlay::part(header) {
+    background-color: #2563EB;
+    color: #FFFFFF;
+}
+vaadin-dialog-overlay::part(title) {
+    color: #FFFFFF;
+}
+vaadin-dialog-overlay::part(footer) {
+    background-color: #F3F4F6;
+    border-top: 1px solid #D1D5DB;
+    justify-content: flex-end;
+}
+
+/* ===== Kartu ringkasan ===== */
+.summary-card {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 18px;
+    background: var(--lumo-base-color);
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+.summary-title {
+    font-size: var(--lumo-font-size-s);
+    color: var(--lumo-secondary-text-color);
+}
+.summary-value {
+    font-size: var(--lumo-font-size-xl);
+    font-weight: 700;
+}
+
+.app-title {
+    font-size: var(--lumo-font-size-l);
+    margin: 0;
+}
+
+/* ===== Loading indicator global: bar glowing di atas layar ===== */
+.v-loading-indicator {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    z-index: 9999;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, #2563EB, #60A5FA, #2563EB, transparent);
+    background-size: 200% 100%;
+    box-shadow: 0 0 10px 2px rgba(37, 99, 235, 0.7);
+    animation: cashflow-loading 1.2s linear infinite;
+}
+@keyframes cashflow-loading {
+    from { background-position: 200% 0; }
+    to   { background-position: -200% 0; }
+}
