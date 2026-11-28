@@ -9,7 +9,7 @@ import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -39,6 +39,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         this.users = users;
 
         setSizeFull();
+        getElement().setAttribute("role", "main");
         setAlignItems(FlexComponent.Alignment.CENTER);
         setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
 
@@ -57,7 +58,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         submit.addClickListener(e -> doLogin());
 
         PageCard card = new PageCard("400px");
-        card.add(new H2("Cashflow"), new Paragraph("Masuk untuk mencatat keuangan Anda."),
+        card.add(new H1("Cashflow"), new Paragraph("Masuk untuk mencatat keuangan Anda."),
                 username, password, progress, submit,
                 new RouterLink("Belum punya akun? Daftar", RegisterView.class));
         add(card);

@@ -10,7 +10,7 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.grid.Grid;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
@@ -32,6 +32,7 @@ public class UsersView extends VerticalLayout implements BeforeEnterObserver {
         this.users = users;
 
         setSizeFull();
+        getElement().setAttribute("role", "main");
         GridStyles.apply(grid);
         grid.addColumn(User::id).setHeader("ID").setSortable(true).setAutoWidth(true).setFlexGrow(0);
         grid.addColumn(User::username).setHeader("Username").setSortable(true);
@@ -44,7 +45,7 @@ public class UsersView extends VerticalLayout implements BeforeEnterObserver {
             return open;
         }).setHeader("Tindakan").setAutoWidth(true).setFlexGrow(0);
 
-        add(new H2("Daftar Pengguna"), grid);
+        add(new H1("Daftar Pengguna"), grid);
         setFlexGrow(1, grid);
     }
 

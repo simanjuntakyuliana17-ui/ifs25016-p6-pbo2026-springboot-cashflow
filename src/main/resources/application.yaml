@@ -18,6 +18,10 @@ spring:
       enabled: true
 
 server:
+  compression:
+    enabled: true
+    mime-types: text/html,text/css,application/javascript,text/javascript,application/json,image/svg+xml
+    min-response-size: 1024
   port: ${APP_PORT:${PORT:8080}}
   servlet:
     session:

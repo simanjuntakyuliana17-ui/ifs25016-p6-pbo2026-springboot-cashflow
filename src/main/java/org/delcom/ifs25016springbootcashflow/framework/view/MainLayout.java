@@ -7,7 +7,9 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
 import com.vaadin.flow.component.avatar.Avatar;
-import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.html.Header;
+import com.vaadin.flow.component.html.Nav;
+import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.menubar.MenuBar;
 import com.vaadin.flow.component.menubar.MenuBarVariant;
@@ -45,7 +47,7 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
     private void build(User user) {
         built = true;
 
-        H1 title = new H1("Cashflow");
+        Span title = new Span("Cashflow");
         title.addClassName("app-title");
 
         Avatar avatar = new Avatar(user.fullName());
@@ -63,7 +65,9 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
         header.setDefaultVerticalComponentAlignment(FlexComponent.Alignment.CENTER);
         header.expand(title);
         header.getStyle().set("padding-right", "var(--lumo-space-m)");
-        addToNavbar(header);
+        Header banner = new Header(header);
+        banner.getStyle().set("width", "100%");
+        addToNavbar(banner);
 
         SideNav nav = new SideNav();
         nav.addItem(new SideNavItem("Cashflow", FinanceView.class, VaadinIcon.WALLET.create()));
@@ -72,7 +76,9 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
             nav.addItem(new SideNavItem("Pengguna", UsersView.class, VaadinIcon.USERS.create()));
             nav.addItem(new SideNavItem("Transaksi User", UserTransactionsView.class, VaadinIcon.EYE.create()));
         }
-        addToDrawer(nav);
+        Nav navigation = new Nav(nav);
+        navigation.getElement().setAttribute("aria-label", "Menu utama");
+        addToDrawer(navigation);
     }
 
     private void logout() {

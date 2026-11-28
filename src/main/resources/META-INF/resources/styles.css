@@ -76,3 +76,15 @@ vaadin-dialog-overlay::part(footer) {
     from { background-position: 200% 0; }
     to   { background-position: -200% 0; }
 }
+
+
+/* ===== Aksesibilitas: h1 per halaman ===== */
+[role="main"] h1 {
+    font-size: var(--lumo-font-size-xl);
+    margin: 0 0 var(--lumo-space-s) 0;
+}
+.app-title {
+    font-size: var(--lumo-font-size-l);
+    font-weight: 600;
+    margin: 0;
+}

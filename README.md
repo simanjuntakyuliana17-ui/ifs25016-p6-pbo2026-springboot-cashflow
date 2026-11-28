@@ -2,23 +2,12 @@
 
 Spring Boot 4.1.2 + Vaadin 25.3.4 + JDBC PostgreSQL + Clean Architecture + integrasi AI (OpenAI-compatible).
 
-## 1. Ganti placeholder username (WAJIB, sekali saja)
-
-Proyek ini memakai placeholder `ifs25016`. Jalankan dari folder proyek:
-
-```
-python rename.py ifs18005        # ganti dengan username Anda
-```
-
-Lalu ganti nama folder proyek menjadi `<username>-p6-pbo2026-springboot-cashflow`.
-Hasilnya: package `org.delcom.<username>springbootcashflow`, artifact `<username>-p6-pbo2026-springboot-cashflow`.
-
-## 2. Maven Wrapper
+## 1. Maven Wrapper
 
 Zip ini belum memuat `mvnw` / `mvnw.cmd` / `.mvn/`. Salin dari proyek Todo List latihan
 (atau dari proyek hasil Spring Initializr), atau jalankan `mvn wrapper:wrapper`.
 
-## 3. Menjalankan
+## 2. Menjalankan
 
 ```
 CREATE DATABASE pbo2026_cashflow;       -- wajib ada sebelum run
@@ -36,7 +25,7 @@ java -jar target\<username>-p6-pbo2026-springboot-cashflow-0.0.1-SNAPSHOT.jar
 Buka http://localhost:8080, login admin dengan ROOT_USERNAME / ROOT_PASSWORD.
 `.env` TIDAK boleh di-commit (sudah ada di `.gitignore`); `.env.example` tetap di-track.
 
-## 4. Struktur (dependency mengarah ke dalam)
+## 3. Struktur (dependency mengarah ke dalam)
 
 ```
 domain/      entity, exception, PasswordHasher, port (IRepository, ITransactionRepository, IUserRepository, IFinanceAiService)
@@ -46,7 +35,7 @@ framework/   auth/AuthSession, view/* (Vaadin)
 config/      AppConfig  (composition root)
 ```
 
-## 5. Catatan
+## 4. Catatan
 
 - Jacoco `haltOnFailure` di `pom.xml` diset `false` supaya build tidak gagal selagi Anda menambah tes.
   Ubah ke `true` bila target 100% sudah tercapai (view dan auth dikecualikan).

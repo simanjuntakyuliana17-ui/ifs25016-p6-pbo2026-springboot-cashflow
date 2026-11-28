@@ -22,6 +22,7 @@ import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.VaadinIcon;
@@ -77,8 +78,9 @@ public class FinanceView extends VerticalLayout {
         this.presenter = presenter;
 
         setSizeFull();
+        getElement().setAttribute("role", "main");
         configureGrid();
-        add(buildSummary(), buildToolbar(), grid);
+        add(new H1("Catatan Keuangan"), buildSummary(), buildToolbar(), grid);
         setFlexGrow(1, grid);
     }
 
@@ -116,18 +118,21 @@ public class FinanceView extends VerticalLayout {
     }
 
     private Component buildToolbar() {
+        search.setLabel("Cari");
         search.setPlaceholder("Cari keterangan...");
         search.setPrefixComponent(VaadinIcon.SEARCH.create());
         search.setClearButtonVisible(true);
         search.setValueChangeMode(ValueChangeMode.LAZY);
         search.addValueChangeListener(e -> refresh());
 
+        typeFilter.setLabel("Tipe");
         typeFilter.setItems(TransactionTypeFilter.values());
         typeFilter.setItemLabelGenerator(presenter::filterLabel);
         typeFilter.setValue(TransactionTypeFilter.ALL);
         typeFilter.setAllowCustomValue(false);
         typeFilter.addValueChangeListener(e -> refresh());
 
+        sort.setLabel("Urutkan");
         sort.setItems(SortOption.values());
         sort.setItemLabelGenerator(SortOption::label);
         sort.setValue(SortOption.NEWEST_FIRST);

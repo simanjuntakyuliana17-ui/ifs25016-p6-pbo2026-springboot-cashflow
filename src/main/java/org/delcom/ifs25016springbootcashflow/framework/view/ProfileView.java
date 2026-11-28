@@ -11,7 +11,7 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -48,6 +48,7 @@ public class ProfileView extends VerticalLayout {
         this.storage = storage;
 
         setSizeFull();
+        getElement().setAttribute("role", "main");
         setAlignItems(FlexComponent.Alignment.CENTER);
 
         avatar.setHeight("96px");
@@ -73,7 +74,7 @@ public class ProfileView extends VerticalLayout {
 
         PageCard card = new PageCard("520px");
         card.setAlignItems(FlexComponent.Alignment.CENTER);
-        card.add(new H2("Profil"), avatar, fullName, newPassword, upload, progress, save);
+        card.add(new H1("Profil"), avatar, fullName, newPassword, upload, progress, save);
         add(card);
     }
 

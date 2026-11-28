@@ -12,7 +12,7 @@ import org.delcom.ifs25016springbootcashflow.usecase.UserUseCase;
 import com.vaadin.flow.component.AttachEvent;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.grid.Grid;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -49,6 +49,7 @@ public class UserTransactionsView extends VerticalLayout implements HasUrlParame
         this.presenter = presenter;
 
         setSizeFull();
+        getElement().setAttribute("role", "main");
         picker.setItemLabelGenerator(u -> u.fullName() + " (" + u.username() + ")");
         picker.setWidth("360px");
         picker.addValueChangeListener(e -> load(e.getValue()));
@@ -75,7 +76,7 @@ public class UserTransactionsView extends VerticalLayout implements HasUrlParame
         grid.addColumn(t -> presenter.formatDate(t.createdAt())).setHeader("Waktu")
                 .setComparator(Comparator.comparing(Transaction::createdAt)).setAutoWidth(true);
 
-        add(new H2("Transaksi Pengguna (read-only)"), picker, summary, grid);
+        add(new H1("Transaksi Pengguna (read-only)"), picker, summary, grid);
         setFlexGrow(1, grid);
     }
 
