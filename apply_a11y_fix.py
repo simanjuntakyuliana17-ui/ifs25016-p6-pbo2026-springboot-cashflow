@@ -124,6 +124,30 @@ edit("src/main/resources/application.yaml", [
      'compression:'),
 ])
 
+
+# 6. Elemen internal Vaadin (connection indicator) + <title> awal di HTML
+edit(f"{V}/LoadingIndicatorInitListener.java", [
+    ('public class LoadingIndicatorInitListener implements VaadinServiceInitListener {',
+     'public class LoadingIndicatorInitListener implements VaadinServiceInitListener {\n\n'
+     '    /** Elemen bawaan Vaadin ini ada di luar landmark; role=status membuatnya dianggap live region. */\n'
+     '    private static final String A11Y_JS = """\n'
+     '            const mark = () => document.querySelectorAll(\'vaadin-connection-indicator\')\n'
+     '                .forEach(e => { if (e.getAttribute(\'role\') !== \'status\') e.setAttribute(\'role\', \'status\'); });\n'
+     '            mark();\n'
+     '            new MutationObserver(mark).observe(document.body, { childList: true });\n'
+     '            """;',
+     'A11Y_JS ='),
+    ('event.getSource().addUIInitListener(',
+     '// <title> bawaan agar tidak pernah kosong sebelum router Vaadin memasang judul halaman\n'
+     '        event.addIndexHtmlRequestListener(response -> response.getDocument().title("Cashflow"));\n'
+     '        event.getSource().addUIInitListener(',
+     '.title("Cashflow")'),
+    ('ui.getLoadingIndicatorConfiguration().setThirdDelay(1500);',
+     'ui.getLoadingIndicatorConfiguration().setThirdDelay(1500);\n'
+     '            ui.getPage().executeJs(A11Y_JS);',
+     'executeJs(A11Y_JS)'),
+])
+
 print("\n".join(report))
 if any(r.startswith("[GAGAL]") for r in report):
     print("\nAda yang GAGAL: kirim isi laporan ini ke Claude.")
